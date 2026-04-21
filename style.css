@@ -1,0 +1,115 @@
+/* ── Reset ────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  cursor: none;
+}
+
+/* ── Canvas ───────────────────────────────────────────────────────────────── */
+
+canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+/* ── Custom cursor ────────────────────────────────────────────────────────── */
+
+#cursor {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 100;
+  left: -20px;
+  top: -20px;
+}
+
+/* ── UI overlay ───────────────────────────────────────────────────────────── */
+
+#ui {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.6rem 3.2rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Title ────────────────────────────────────────────────────────────────── */
+
+#title {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  font-size: 1rem;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+#subtitle {
+  margin-top: 0.55rem;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Controls ─────────────────────────────────────────────────────────────── */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  pointer-events: all;
+}
+
+#mic-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.52);
+  padding: 0.5rem 1.5rem;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.35s ease, color 0.35s ease;
+  outline: none;
+}
+
+#mic-btn:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+#mic-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+#status {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
